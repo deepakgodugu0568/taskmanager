@@ -2,7 +2,7 @@
 
 TaskFlow is a student-focused task manager for organizing coursework, tracking deadlines, and seeing study progress in one place. It includes a responsive web frontend and a Node.js/Express API backed by MongoDB.
 
-**Vercel project dashboard:** [Open TaskFlow on Vercel](https://vercel.com/dashboard?projectId=prj_EuHQ7Vne1cSWmUWQk7L0lLZaSw3S)
+**Vercel project dashboard:** [Open TaskFlow on Vercel](https://task-manager-nine-ashen-88.vercel.app/index.html)
 
 ## Features
 
