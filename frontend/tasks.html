@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks - TaskFlow</title>
+  <meta name="theme-color" content="#7667e9">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+  <div class="tasks-layout">
+    <aside class="tasks-sidebar">
+      <a class="tasks-brand" href="dashboard.html"><span class="brand-mark">T</span><span>TaskFlow</span></a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="dashboard.html"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="active" href="tasks.html"><span class="nav-icon">▤</span> My tasks</a>
+        <a href="profile.html"><span class="nav-icon">◎</span> Profile</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon">✦</span>
+        <strong>One step at a time</strong>
+        <p>Keep your assignments organized and make room for your best work.</p>
+      </div>
+      <button class="sidebar-logout" type="button" id="logoutButton">↪ <span>Log out</span></button>
+    </aside>
+
+    <main class="tasks-main">
+      <header class="tasks-topbar">
+        <span>Workspace <span class="crumb-divider">/</span> My tasks</span>
+        <span class="today-label" id="todayLabel"></span>
+      </header>
+
+      <section class="tasks-content">
+        <div class="tasks-heading">
+          <div>
+            <p class="eyebrow">YOUR STUDY SPACE</p>
+            <h1>My tasks</h1>
+            <p class="heading-copy">Stay on top of your coursework, one task at a time.</p>
+          </div>
+          <div class="task-heading-actions">
+            <button type="button" class="secondary-button" id="pushReminderButton">Enable due reminders</button>
+            <button type="button" class="primary-button add-task-button" id="openTaskForm">＋ <span>Add a task</span></button>
+            <p class="push-reminder-status" id="pushReminderStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <section class="task-stats" aria-label="Task summary">
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-total">▤</span>
+            <div><p>Total tasks</p><strong id="totalCount">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-pending">◷</span>
+            <div><p>To do</p><strong id="pendingCount">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-progress">↗</span>
+            <div><p>In progress</p><strong id="progressCount">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-done">✓</span>
+            <div><p>Completed</p><strong id="completedCount">0</strong></div>
+          </article>
+        </section>
+
+        <details class="task-editor" id="taskEditor">
+          <summary class="visually-hidden">Task editor</summary>
+          <div class="editor-heading">
+            <div>
+              <p class="eyebrow">TASK DETAILS</p>
+              <h2 id="editorTitle">Create a task</h2>
+            </div>
+            <button type="button" class="icon-button" id="closeTaskForm" aria-label="Close task form">×</button>
+          </div>
+          <form id="taskForm">
+            <input id="taskId" type="hidden">
+            <div class="form-grid">
+              <label class="field field-wide" for="title">Task title
+                <input id="title" placeholder="e.g. Prepare biology presentation" required maxlength="150">
+              </label>
+              <label class="field" for="subject">Subject
+                <input id="subject" placeholder="e.g. Biology" required maxlength="100">
+              </label>
+              <label class="field" for="dueDate">Due date
+                <input id="dueDate" type="datetime-local" required>
+              </label>
+              <label class="field" for="priority">Priority
+                <select id="priority">
+                  <option>Low</option><option selected>Medium</option><option>High</option>
+                </select>
+              </label>
+              <label class="field" for="status">Status
+                <select id="status">
+                  <option>Pending</option><option>In Progress</option><option>Completed</option>
+                </select>
+              </label>
+              <label class="field field-wide" for="description">Description
+                <textarea id="description" rows="3" placeholder="Add a few details to help you get started"></textarea>
+              </label>
+            </div>
+            <div class="editor-actions">
+              <button type="button" class="secondary-button" id="taskCancel">Cancel</button>
+              <button type="submit" class="primary-button" id="taskSubmit">Create task</button>
+            </div>
+          </form>
+        </details>
+
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+
+        <section class="task-board">
+          <div class="board-heading">
+            <div>
+              <h2>All tasks <span class="task-count" id="boardCount">0</span></h2>
+              <p>Assignments and deadlines in one place</p>
+            </div>
+            <button type="button" class="secondary-button export-button" id="exportButton">↓ <span>Export CSV</span></button>
+          </div>
+          <div class="task-filters">
+            <label class="search-control" for="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search your tasks"></label>
+            <label class="visually-hidden" for="statusFilter">Filter by status</label>
+            <select id="statusFilter">
+              <option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option>
+            </select>
+            <label class="visually-hidden" for="priorityFilter">Filter by priority</label>
+            <select id="priorityFilter">
+              <option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option>
+            </select>
+            <label class="visually-hidden" for="sort">Sort tasks</label>
+            <select id="sort">
+              <option value="createdAt">Recently added</option><option value="dueDate">Due date</option><option value="priority">Priority</option><option value="title">Title</option>
+            </select>
+          </div>
+          <div id="taskList" class="task-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/tasks.js"></script>
+</body>
+</html>

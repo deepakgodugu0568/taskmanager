@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+  <div class="tasks-layout">
+    <aside class="tasks-sidebar">
+      <a class="tasks-brand" href="dashboard.html"><span class="brand-mark">T</span><span>TaskFlow</span></a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="dashboard.html"><span class="nav-icon">⌂</span> Overview</a>
+        <a href="tasks.html"><span class="nav-icon">▤</span> My tasks</a>
+        <a class="active" href="profile.html"><span class="nav-icon">◎</span> Profile</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon">✦</span>
+        <strong>One step at a time</strong>
+        <p>Keep your assignments organized and make room for your best work.</p>
+      </div>
+      <button class="sidebar-logout" type="button" id="logoutButton">↪ <span>Log out</span></button>
+    </aside>
+
+    <main class="tasks-main">
+      <header class="tasks-topbar">
+        <span>Workspace <span class="crumb-divider">/</span> Profile</span>
+        <span class="today-label" id="todayLabel"></span>
+      </header>
+
+      <section class="tasks-content profile-content">
+        <div class="tasks-heading">
+          <div>
+            <p class="eyebrow">ACCOUNT SETTINGS</p>
+            <h1>Profile &amp; security</h1>
+            <p class="heading-copy">Manage your personal information and keep your account secure.</p>
+          </div>
+        </div>
+
+        <section class="profile-summary">
+          <div class="profile-avatar" id="profileAvatar" aria-hidden="true">T</div>
+          <div class="profile-identity">
+            <h2 id="profileDisplayName">Your profile</h2>
+            <p id="profileDisplayEmail">Loading account details…</p>
+          </div>
+          <span class="profile-role" id="profileRole">Student</span>
+        </section>
+
+        <div class="profile-grid">
+          <section class="profile-card">
+            <div class="profile-card-heading">
+              <span class="profile-card-icon profile-icon-person">◎</span>
+              <div>
+                <h2>Personal information</h2>
+                <p>Update the name shown on your account.</p>
+              </div>
+            </div>
+            <form id="profileForm">
+              <label class="field" for="name">Full name
+                <input id="name" name="name" autocomplete="name" required minlength="2" maxlength="100">
+              </label>
+              <label class="field" for="email">Email address
+                <input id="email" name="email" type="email" readonly aria-describedby="emailHint">
+              </label>
+              <p class="field-hint" id="emailHint">Email address is used to sign in and cannot be changed here.</p>
+              <button class="primary-button profile-submit" type="submit" id="profileSubmit">Save changes</button>
+            </form>
+          </section>
+
+          <section class="profile-card">
+            <div class="profile-card-heading">
+              <span class="profile-card-icon profile-icon-lock">⌑</span>
+              <div>
+                <h2>Change password</h2>
+                <p>Choose a new password you have not used before.</p>
+              </div>
+            </div>
+            <form id="passwordForm">
+              <label class="field" for="currentPassword">Current password
+                <input id="currentPassword" type="password" autocomplete="current-password" required>
+              </label>
+              <label class="field" for="newPassword">New password
+                <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+              </label>
+              <label class="field" for="confirmPassword">Confirm new password
+                <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+              </label>
+              <p class="field-hint">Use at least 8 characters.</p>
+              <button class="primary-button profile-submit" type="submit" id="passwordSubmit">Update password</button>
+            </form>
+          </section>
+        </div>
+
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

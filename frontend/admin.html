@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171b2c">
+  <title>Admin Dashboard | TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+      <a class="admin-brand" href="admin.html" aria-label="TaskFlow admin home">
+        <span class="admin-brand-mark" aria-hidden="true">T</span>
+        <span class="admin-brand-copy">TaskFlow<small>ADMIN CONSOLE</small></span>
+      </a>
+
+      <p class="admin-nav-label">WORKSPACE</p>
+      <nav class="admin-nav">
+        <a class="admin-nav-link is-active" href="#overview">
+          <span class="admin-nav-icon" aria-hidden="true">▦</span> Overview
+        </a>
+        <a class="admin-nav-link" href="#users">
+          <span class="admin-nav-icon" aria-hidden="true">♙</span> Users
+        </a>
+        <a class="admin-nav-link" href="#tasks">
+          <span class="admin-nav-icon" aria-hidden="true">✓</span> Tasks
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-sidebar-user">
+          <span class="admin-avatar admin-avatar-sidebar" id="sidebarAdminInitials" aria-hidden="true">A</span>
+          <span class="admin-sidebar-user-copy">
+            <strong id="sidebarAdminName">Administrator</strong>
+            <small>Admin account</small>
+          </span>
+        </div>
+        <button class="admin-signout" id="adminLogout" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <span class="admin-topbar-label">TaskFlow <span>/</span> Administration</span>
+        <div class="admin-topbar-user">
+          <span class="admin-avatar" id="topAdminInitials" aria-hidden="true">A</span>
+          <span class="admin-topbar-user-copy">
+            <strong id="topAdminName">Administrator</strong>
+            <small>Administrator</small>
+          </span>
+        </div>
+      </header>
+
+      <main class="admin-content" id="overview">
+        <section class="admin-page-heading">
+          <div>
+            <p class="admin-eyebrow">OVERVIEW</p>
+            <h1>Admin dashboard</h1>
+            <p class="admin-page-subtitle">A clear view of your users and task activity.</p>
+          </div>
+          <span class="admin-access-badge"><span aria-hidden="true"></span> Admin access</span>
+        </section>
+
+        <p class="message admin-message" id="message" role="status" aria-live="polite"></p>
+
+        <section class="admin-stats" id="statistics" aria-label="TaskFlow statistics"></section>
+
+        <div class="admin-panels">
+          <section class="admin-panel" id="users">
+            <header class="admin-panel-header">
+              <div>
+                <h2>Users</h2>
+                <p>Manage accounts in your workspace</p>
+              </div>
+              <label class="admin-search">
+                <span class="admin-search-icon" aria-hidden="true">⌕</span>
+                <span class="admin-visually-hidden">Search users</span>
+                <input id="userSearch" type="search" placeholder="Search users" autocomplete="off">
+              </label>
+            </header>
+            <div class="admin-list admin-user-list" id="userList" aria-live="polite"></div>
+          </section>
+
+          <section class="admin-panel" id="tasks">
+            <header class="admin-panel-header">
+              <div>
+                <h2>All tasks</h2>
+                <p>Latest activity across your workspace</p>
+              </div>
+            </header>
+            <div class="admin-list admin-task-list" id="taskList" aria-live="polite"></div>
+          </section>
+        </div>
+        <footer class="admin-footer">TaskFlow administration <span>·</span> Keep your workspace moving.</footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

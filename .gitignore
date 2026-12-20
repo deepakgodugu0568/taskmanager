@@ -1,0 +1,16 @@
+node_modules/
+.env*
+**/.env*
+!.env.example
+!**/.env.example
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/logs/*
+!backend/logs/.gitkeep
+backend/exports/*
+!backend/exports/.gitkeep
+*.tmp
+.DS_Store
+.vercel/
+public/
+.vercel

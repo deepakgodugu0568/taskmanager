@@ -1,0 +1,11 @@
+.env
+**/.env
+.env*
+**/.env*
+.vercel
+**/node_modules
+backend/uploads/**
+backend/logs/**
+backend/exports/**
+*.log
+*.tmp

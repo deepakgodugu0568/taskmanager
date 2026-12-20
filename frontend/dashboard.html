@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+  <div class="tasks-layout">
+    <aside class="tasks-sidebar">
+      <a class="tasks-brand" href="dashboard.html"><span class="brand-mark">T</span><span>TaskFlow</span></a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="active" href="dashboard.html"><span class="nav-icon">⌂</span> Overview</a>
+        <a href="tasks.html"><span class="nav-icon">▤</span> My tasks</a>
+        <a href="profile.html"><span class="nav-icon">◎</span> Profile</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon">✦</span>
+        <strong>One step at a time</strong>
+        <p>Keep your assignments organized and make room for your best work.</p>
+      </div>
+      <button class="sidebar-logout" type="button" id="logoutButton">↪ <span>Log out</span></button>
+    </aside>
+
+    <main class="tasks-main">
+      <header class="tasks-topbar">
+        <span>Workspace <span class="crumb-divider">/</span> Overview</span>
+        <span class="today-label" id="todayLabel"></span>
+      </header>
+
+      <section class="tasks-content dashboard-content">
+        <div class="tasks-heading">
+          <div>
+            <p class="eyebrow">YOUR STUDY SPACE</p>
+            <h1 id="welcome">Welcome back</h1>
+            <p class="heading-copy">Here’s a quick look at what’s on your plate.</p>
+          </div>
+          <a class="primary-button add-task-button" href="tasks.html">＋ <span>Manage tasks</span></a>
+        </div>
+
+        <section class="task-stats" aria-label="Task summary">
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-total">▤</span>
+            <div><p>Total tasks</p><strong id="totalTasks">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-pending">◷</span>
+            <div><p>To do</p><strong id="pendingTasks">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-progress">↗</span>
+            <div><p>In progress</p><strong id="inProgressTasks">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-done">✓</span>
+            <div><p>Completed</p><strong id="completedTasks">0</strong></div>
+          </article>
+        </section>
+
+        <section class="dashboard-progress card">
+          <div class="progress-copy">
+            <div>
+              <p class="eyebrow">KEEP IT UP</p>
+              <h2>Your progress</h2>
+              <p id="progressSummary">Every task completed is a step forward.</p>
+            </div>
+            <strong><span id="completionRate">0</span><small>%</small></strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Completed tasks" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+            <span id="progressBar"></span>
+          </div>
+        </section>
+
+        <section class="dashboard-recent task-board">
+          <div class="board-heading">
+            <div>
+              <h2>Recent tasks</h2>
+              <p>Your latest assignments at a glance</p>
+            </div>
+            <a class="secondary-button" href="tasks.html">View all tasks <span aria-hidden="true">→</span></a>
+          </div>
+          <div id="recentTasks" class="recent-task-list" aria-live="polite">
+            <div class="empty-state"><p>Loading your tasks…</p></div>
+          </div>
+        </section>
+        <p class="message" id="dashboardMessage" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

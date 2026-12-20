@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-welcome">
+      <a class="auth-brand" href="index.html">
+        <span class="auth-brand-mark">T</span>
+        <span>TaskFlow</span>
+      </a>
+      <div class="auth-welcome-copy">
+        <p class="auth-eyebrow">START FRESH</p>
+        <h1>A little more order. A lot more focus.</h1>
+        <p class="auth-intro">Create your study space and bring your assignments, due dates, and progress into one place.</p>
+        <div class="auth-benefits" aria-label="TaskFlow benefits">
+          <div><span class="auth-check">✓</span><span>Set up your space in a moment</span></div>
+          <div><span class="auth-check">✓</span><span>Add tasks as you go</span></div>
+          <div><span class="auth-check">✓</span><span>Keep your own progress in view</span></div>
+        </div>
+      </div>
+      <div class="auth-bottom-note">
+        <span class="auth-sparkle">✦</span>
+        <span>Your next step starts here.</span>
+      </div>
+      <span class="auth-orbit auth-orbit-one" aria-hidden="true"></span>
+      <span class="auth-orbit auth-orbit-two" aria-hidden="true"></span>
+    </section>
+
+    <section class="auth-content">
+      <div class="auth-content-top">
+        <a class="auth-home-link" href="index.html">← Home</a>
+        <p>Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+      <div class="auth-form-wrap register-form-wrap">
+        <div class="auth-mobile-brand">
+          <span class="auth-brand-mark">T</span>
+          <span>TaskFlow</span>
+        </div>
+        <div class="auth-heading">
+          <span class="auth-heading-icon" aria-hidden="true">＋</span>
+          <p class="auth-eyebrow">GET ORGANIZED</p>
+          <h2>Create your account</h2>
+          <p>Your personal space for staying on top of coursework.</p>
+        </div>
+        <form class="auth-form" id="registerForm">
+          <label class="auth-field" for="name">Full name
+            <input id="name" name="name" autocomplete="name" placeholder="Your name" required minlength="2" maxlength="100">
+          </label>
+          <label class="auth-field" for="email">Email address
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label class="auth-field" for="password">Password
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" maxlength="128">
+          </label>
+          <label class="auth-field" for="confirmPassword">Confirm password
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter your password again" required minlength="8" maxlength="128">
+          </label>
+          <p class="register-student-note"><span aria-hidden="true">✓</span> New accounts are set up with the Student role.</p>
+          <button class="auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+          <p class="message auth-message" id="message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="auth-secure-note"><span aria-hidden="true">⌑</span> Your password is securely protected.</p>
+      </div>
+      <footer class="auth-footer">TaskFlow <span>·</span> Student task management</footer>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

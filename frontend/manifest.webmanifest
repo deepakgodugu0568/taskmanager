@@ -1,0 +1,17 @@
+{
+  "name": "TaskFlow",
+  "short_name": "TaskFlow",
+  "start_url": "/tasks.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f5fb",
+  "theme_color": "#7667e9",
+  "icons": [
+    {
+      "src": "/assets/taskflow-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

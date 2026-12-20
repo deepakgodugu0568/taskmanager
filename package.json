@@ -1,0 +1,20 @@
+{
+  "name": "taskflow-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": "24.x"
+  },
+  "workspaces": [
+    "backend"
+  ],
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "scripts": {
+    "build": "node scripts/prepareVercel.js",
+    "start": "node backend/server.js",
+    "create-admin": "npm --workspace taskflow-backend run create-admin"
+  }
+}
